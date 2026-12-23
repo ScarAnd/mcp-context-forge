@@ -72,6 +72,7 @@ from mcpgateway.services.team_management_service import (
     TeamNameConflictError,
     TeamNotFoundError,
     UserNotFoundError,
+    get_effective_max_members,
 )
 
 # Initialize logging
@@ -369,7 +370,7 @@ async def discover_public_teams(
                     name=team.name,
                     description=team.description,
                     member_count=member_counts.get(str(team.id), 0),
-                    max_members=team.max_members,
+                    max_members=get_effective_max_members(team),
                     created_at=team.created_at,
                     is_joinable=True,  # All returned teams are joinable
                 )

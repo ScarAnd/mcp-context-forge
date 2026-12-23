@@ -9303,7 +9303,7 @@ class TeamDiscoveryResponse(BaseModel):
         name: Team name
         description: Team description
         member_count: Number of members
-        max_members: Per-team member limit override, or null for the global default
+        max_members: Effective maximum number of team members
         created_at: Team creation timestamp
         is_joinable: Whether the current user can join this team
     """
@@ -9312,7 +9312,7 @@ class TeamDiscoveryResponse(BaseModel):
     name: str = Field(..., description="Team name")
     description: Optional[str] = Field(None, description="Team description")
     member_count: int = Field(..., description="Number of team members")
-    max_members: Optional[int] = Field(None, description="Per-team member limit override, or null for the global default")
+    max_members: int = Field(..., description="Effective maximum number of team members")
     created_at: datetime = Field(..., description="Team creation timestamp")
     is_joinable: bool = Field(..., description="Whether the current user can join this team")
 
