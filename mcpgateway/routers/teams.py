@@ -369,6 +369,7 @@ async def discover_public_teams(
                     name=team.name,
                     description=team.description,
                     member_count=member_counts.get(str(team.id), 0),
+                    max_members=team.max_members,
                     created_at=team.created_at,
                     is_joinable=True,  # All returned teams are joinable
                 )
