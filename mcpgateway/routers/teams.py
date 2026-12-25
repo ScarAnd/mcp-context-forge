@@ -361,6 +361,7 @@ async def discover_public_teams(
         # Batch fetch member counts with caching (N+1 elimination)
         team_ids = [str(team.id) for team in public_teams]
         member_counts = await team_service.get_member_counts_batch_cached(team_ids)
+        pending_requests = team_service.get_pending_join_requests_batch(current_user_ctx["email"], team_ids)
 
         discovery_responses = []
         for team in public_teams:
@@ -371,6 +372,7 @@ async def discover_public_teams(
                     description=team.description,
                     member_count=member_counts.get(str(team.id), 0),
                     max_members=get_effective_max_members(team),
+                    has_pending_request=bool(pending_requests.get(str(team.id))),
                     created_at=team.created_at,
                     is_joinable=True,  # All returned teams are joinable
                 )

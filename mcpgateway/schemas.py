@@ -9304,6 +9304,7 @@ class TeamDiscoveryResponse(BaseModel):
         description: Team description
         member_count: Number of members
         max_members: Effective maximum number of team members
+        has_pending_request: Whether the current user has a pending join request for this team
         created_at: Team creation timestamp
         is_joinable: Whether the current user can join this team
     """
@@ -9313,6 +9314,7 @@ class TeamDiscoveryResponse(BaseModel):
     description: Optional[str] = Field(None, description="Team description")
     member_count: int = Field(..., description="Number of team members")
     max_members: int = Field(..., description="Effective maximum number of team members")
+    has_pending_request: bool = Field(False, description="Whether the current user has a pending join request for this team")
     created_at: datetime = Field(..., description="Team creation timestamp")
     is_joinable: bool = Field(..., description="Whether the current user can join this team")
 
